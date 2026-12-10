@@ -1,0 +1,35 @@
+# Valeurs PAR DÉFAUT du chart.
+# Un fichier values-xxx.yaml ou --set ne remplace que ce qu'il redéfinit.
+
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: ""                # vide = "<appVersion>-alpine" (voir templates/_helpers.tpl)
+  pullPolicy: IfNotPresent
+
+# Contenu de la page web (injecté dans la ConfigMap)
+site:
+  title: "Ma vitrine"
+  message: "Déployé avec Helm"
+  environment: "local"
+  color: "#326ce5"
+  features:
+    - Helm
+    - Kubernetes
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  host: vitrine.tp.local
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi

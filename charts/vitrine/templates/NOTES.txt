@@ -1,0 +1,9 @@
+🎉 Release "{{ .Release.Name }}" déployée dans le namespace "{{ .Release.Namespace }}".
+
+{{- if .Values.ingress.enabled }}
+Accès : http://{{ .Values.ingress.host }}:<PORT_INGRESS>
+(ajoute "<IP_NOEUD>  {{ .Values.ingress.host }}" dans ton fichier hosts)
+{{- else }}
+Accès : kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "vitrine.fullname" . }} 8080:{{ .Values.service.port }}
+        puis http://localhost:8080
+{{- end }}

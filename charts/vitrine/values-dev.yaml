@@ -1,0 +1,16 @@
+# Surcharge pour l'environnement DEV
+replicaCount: 1
+
+site:
+  title: "Vitrine G35"
+  message: "Environnement de développement"
+  environment: dev
+  color: "#1f9d63"
+  features:
+    - Helm
+    - Argo CD
+    - GitOps
+
+ingress:
+  enabled: true
+  host: vitrine-dev.tp.local
