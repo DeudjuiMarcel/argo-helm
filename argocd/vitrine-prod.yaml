@@ -1,0 +1,27 @@
+# Application Argo CD déclarative (GitOps) : l'environnement PROD
+# ⚠️ Remplacer TON_COMPTE par ton compte GitHub (ton fork du dépôt)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vitrine-prod
+  namespace: argocd                     # les Applications vivent TOUJOURS dans le namespace d'Argo CD
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # supprimer l'Application supprime aussi ses ressources
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DeudjuiMarcel/argo-helm.git
+    targetRevision: main                # branche suivie
+    path: charts/vitrine                # dossier du chart dans le dépôt
+    helm:
+      valueFiles:
+        - values-prod.yaml              # chemin relatif au dossier du chart
+  destination:
+    server: https://kubernetes.default.svc   # = le cluster où tourne Argo CD
+    namespace: vitrine-prod
+  syncPolicy:
+    automated:
+      prune: true                       # supprime ce qui a été retiré de Git
+      selfHeal: true                    # annule les modifications manuelles (kubectl edit/scale…)
+    syncOptions:
+      - CreateNamespace=true
