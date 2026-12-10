@@ -13,7 +13,7 @@ site:
     - Haute disponibilité
 
 ingress:
-  enabled: false
+  enabled: true
   host: vitrine-prod.tp.local
 
 resources:
